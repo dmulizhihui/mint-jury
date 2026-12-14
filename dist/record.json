@@ -1,0 +1,92 @@
+{
+  "format": "mint-jury/1",
+  "chain": "solana",
+  "observedAt": "2026-12-14T08:27:18Z",
+  "start": "2026-12-14T08:27:16Z",
+  "anchor": {
+    "mint": "So11111111111111111111111111111111111111112",
+    "asset": "wrapped-solana",
+    "name": "Wrapped SOL",
+    "symbol": "WSOL"
+  },
+  "checks": {
+    "toleranceBps": 100,
+    "maxQuoteAgeSec": 210
+  },
+  "reference": {
+    "value": 57.6260496,
+    "asOf": "2026-12-14T08:26:58Z",
+    "fresh": true
+  },
+  "results": [
+    {
+      "pool": "35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack",
+      "mint": "6Dyz9eEBoQaXMcU3SNhAva1rZ1EsfjADsaYJFMGnK52G",
+      "peer": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "dex": "raydium-clmm",
+      "name": "SOL",
+      "symbol": "Solana",
+      "quote": "USDC",
+      "inverted": false,
+      "identity": "different",
+      "reason": "OTHER_MINT",
+      "observed": null,
+      "gapBps": null,
+      "alias": 100
+    },
+    {
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "mint": "So11111111111111111111111111111111111111112",
+      "peer": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "dex": "orca",
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "quote": "USDC",
+      "inverted": false,
+      "identity": "same",
+      "reason": "MATCH",
+      "observed": 57.593767,
+      "gapBps": -5.602,
+      "alias": 100
+    }
+  ],
+  "corroboration": null,
+  "trail": [
+    {
+      "action": "Resolve registry",
+      "detail": "Wrapped SOL on Solana → So111…11112",
+      "url": "https://api.coingecko.com/api/v3/coins/wrapped-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+      "status": "ok",
+      "time": "2026-12-14T08:27:17Z"
+    },
+    {
+      "action": "Map specified pools",
+      "detail": "2 usable observations from 2 inspected.",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack,Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE?include=base_token,quote_token,dex",
+      "status": "ok",
+      "time": "2026-12-14T08:27:17Z"
+    },
+    {
+      "action": "Route observations",
+      "detail": "1 excluded before price comparison. 1 eligible for a benchmark.",
+      "url": null,
+      "status": "ok",
+      "time": "2026-12-14T08:27:17Z"
+    },
+    {
+      "action": "Cross-check prices",
+      "detail": "Both USD legs are recent. Compute asset USD ÷ USDC USD.",
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids=wrapped-solana,usd-coin&vs_currencies=usd&include_last_updated_at=true&precision=full",
+      "status": "ok",
+      "time": "2026-12-14T08:27:18Z"
+    },
+    {
+      "action": "Build routing note",
+      "detail": "1 meet the identity and quote checks. 1 set aside for review.",
+      "url": null,
+      "status": "ok",
+      "time": "2026-12-14T08:27:18Z"
+    }
+  ],
+  "attribution": "Data provided by Coingecko · https://www.coingecko.com/en/api"
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check Solana pool mints against CoinGecko before comparing USDC quotes. Replay a documented case, inspect a pair, or export a review note.">
+<meta name="theme-color" content="#f9f9f5"><title>Mint Jury · Solana pool inspector</title>
+<link rel="icon" href="./brand.svg"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><div class="wrap top">
+  <a href="./" class="wordmark"><img alt="" src="brand.svg" width="36" height="36">Mint Jury</a>
+  <nav aria-label="Main"><button class="nav" id="caseNav" aria-current="page">Inspector</button><button class="nav" id="logNav">Run history</button></nav>
+  <div class="navend"><button class="plain" id="why"><span data-i="book"></span> Method</button><button class="black" id="fresh"><span data-i="plus"></span>New audit</button></div>
+</div></header>
+<main class="wrap">
+  <section id="audit">
+   <div id="headline"></div>
+   <div id="layout"><div class="rail">
+     <section id="queue" aria-label="Pools checked"></section>
+     <section id="context" aria-label="Data sources"></section>
+   </div><section id="inspect" aria-label="Pool evidence"></section></div>
+   <section id="steps"></section>
+  </section>
+  <section hidden id="history"></section>
+  <noscript>This local-first inspector needs JavaScript. The command-line replay is available in the source repository.</noscript>
+</main>
+<footer class="wrap"><div>Solana <i>·</i> Read-only review <i>·</i> No wallet access</div><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data provided by Coingecko <span data-i="out"></span></a><a href="https://github.com/dmulizhihui/mint-jury" target="_blank" rel="noopener">Source &amp; MCP <span data-i="out"></span></a></footer>
+<dialog id="popup"><div class="modal"><button id="dismiss" class="square" aria-label="Close"><span data-i="close"></span></button>
+ <section id="methodCopy" hidden>
+  <p class="type">FIELD GUIDE / SOLANA</p><h2>Follow the mint.</h2>
+  <p>Symbols are labels anyone can reuse. A mint is the address of a particular token on Solana. This agent checks the address before a quote enters a monitoring list.</p>
+  <ol>
+  <li><b>Choose the asset.</b> Resolve the CoinGecko ID to its Solana address. For SOL pairs use wrapped SOL. Native SOL does not have a mint.</li>
+  <li><b>Inspect both sides.</b> Look up Solana pools through GeckoTerminal. Check the USDC address, invert USDC-first pairs and compare the other token byte for byte. Name similarity helps discovery only.</li>
+  <li><b>Check the quote.</b> Divide the asset price in USD by USDC in USD. Compare the pool ratio to this reference in basis points. One hundred basis points equal 1%. The two reference timestamps must be within 210 seconds of the check. Pool feeds can lag and do not report the last trade time here.</li>
+  <li><b>Route exceptions.</b> If a matching pool diverges with no acceptable quote, look up a second venue. Keep the original flag even when the second quote agrees. The downloaded routing note excludes captured examples and expires live comparisons after 60 seconds.</li>
+  </ol>
+  <p>Each line drawing is generated locally from one address. It is a visual aid. Only the full addresses determine identity. A match does not establish liquidity, safety or executability.</p>
+  <p>Public endpoints are rate limited. Reports stay in this tab, and there is no account or background polling.</p>
+  <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data provided by Coingecko ↗</a>
+ </section>
+ <form id="configure" hidden>
+  <p class="type">SOLANA / USDC</p><h2>New audit</h2>
+  <p>Check up to eight public pool addresses against one asset. Leave the pool list empty to let the agent find candidates.</p>
+  <label>CoinGecko ID<input name="asset" required pattern="[a-zA-Z0-9][a-zA-Z0-9\-]{0,85}" maxlength="86" autocomplete="off" spellcheck="false" placeholder="wrapped-solana"></label>
+  <div class="examples"><button type="button" data-demo="pair">SOL case</button><button type="button" data-demo="jupiter-exchange-solana">Scout JUP</button><button type="button" data-demo="bonk">Scout BONK</button></div>
+  <label>Public Solana pool addresses <small>Optional</small><textarea name="pools" rows="4" placeholder="One pool address per line" maxlength="500" autocomplete="off" spellcheck="false"></textarea></label>
+  <label>Quote review threshold <small>5–1,000 bps</small><input name="tolerance" type="number" min="5" max="1000" value="100" required></label>
+  <p class="hint">Only public IDs go to CoinGecko and GeckoTerminal. Never paste a wallet secret. No trade will be placed.</p>
+  <p class="error" id="invalid" role="alert"></p>
+  <button class="black" type="submit">Run live audit<span data-i="right"></span></button>
+ </form>
+ <section id="working" hidden><p class="type">READ-ONLY RUN</p><h2 id="progressTitle">Checking sources…</h2><div id="currentTrail"></div><p id="sourceError" class="error"></p><button id="return" hidden class="black">Return to report</button></section>
+ <section id="addressDetail" hidden></section>
+</div></dialog>
+<div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="./site.mjs"></script>
+</body></html>
